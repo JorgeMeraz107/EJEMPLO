@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud de Registros de Autos</title>
+    <link rel="stylesheet" href="assets/css/styles.css">  
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poetsen+One&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"  crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+ <!-- Firebase App ( Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <!-- Firebase Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+         const firebaseConfig = {
+         apiKey: "AIzaSyDFXeo5kDU1NhBlx-EL9w8jxzTUt-d7fcc",
+         authDomain: "ejemplo-75ee2.firebaseapp.com",
+         projectId: "ejemplo-75ee2",
+         storageBucket: "ejemplo-75ee2.firebasestorage.app",
+         messagingSenderId: "670593542307",
+         appId: "1:670593542307:web:bd95a3ae4de7eaccb3b716",
+         measurementId: "G-WTHX6Q6GKQ"
+  };
+
+  // instancia de base de datos
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+    </script>
+<body>
+
+    <div class="crud-container">
+        <h1>Ingrese un Nuevo Auto</h1>
+
+        <form id="crud-form">
+            <label for="mark">Marca:</label>
+            <input type="text" id="mark" name="mark" placeholder="ingrese la marca aqui">
+
+            <label for="mode">Modelo:</label>
+            <input type="text" id="model" name="model" placeholder="ingrese el modelo">
+            
+            <label for="color">Color:</label>
+            <input type="text" id="color" name="color" placeholder="ingrese el Color">
+
+            <label for="age">Año:</label>
+            <input type="text" id="age" name="age" placeholder="ingrese el Año">
+
+            <button style="background-color: green;" type="submit"><i class="fas fa-save"></i> Guardar</button>
+            <button id="cancel" style="background-color: red;" type="button"><i class="fas fa-cancel"></i> Cancelar</button>
+
+        </form>
+
+        <table >
+            <thead>
+                <tr>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Color</th>
+                    <th>Año</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="table-data-autos">
+                <!--En este parte se mostraran los datos-->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
